@@ -34,7 +34,7 @@ module LesliAdmin
     class AccountService < Lesli::ApplicationLesliService
         def show
             account = Lesli::Account
-                .includes(:user, admin: :detail)
+                .includes(:user, logo_attachment: :blob, admin: :detail)
                 .find(current_user.account.id)
 
             account.admin.build_detail unless account.admin.detail
@@ -45,6 +45,10 @@ module LesliAdmin
             account = current_user.account
             account_attributes = attributes.to_h.deep_symbolize_keys
             detail_attributes = account_attributes.delete(:detail_attributes)
+            remove_logo = ActiveModel::Type::Boolean.new.cast(account_attributes.delete(:remove_logo))
+
+            # A removal is saved with the account, so invalid forms keep the current logo.
+            account_attributes[:logo] = nil if remove_logo && account_attributes[:logo].blank?
 
             ActiveRecord::Base.transaction do
                 account.update!(account_attributes)

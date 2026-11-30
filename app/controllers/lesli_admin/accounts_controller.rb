@@ -50,7 +50,7 @@ module LesliAdmin
             if AccountService.new(current_user, query).update(account_params)
                 log(:description => 'Updated the account details')
                 respond_with_lesli(
-                    turbo: stream_notification_success("Account updated successfully"),
+                    turbo: [stream_notification_success("Account updated successfully"), stream_redirection(account_path)],
                     json: account_payload(@account),
                     redirect: account_path
                 )
@@ -75,6 +75,8 @@ module LesliAdmin
         # Only allow a list of trusted parameters through.
         def account_params
             params.require(:account).permit(
+                :logo,
+                :remove_logo,
                 :name,
                 :email,
                 :status,

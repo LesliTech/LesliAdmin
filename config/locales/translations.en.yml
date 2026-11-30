@@ -1,7 +1,10 @@
 ---
 en:
   lesli_admin:
-    accounts: {}
+    accounts:
+      logo_label: "Logo"
+      logo_help: "JPEG, PNG or WebP, up to 5 MB. Used in the application header."
+      logo_remove: "Remove logo and restore the default"
     dashboards: {}
     items/attachments: {}
     items/discussions: {}

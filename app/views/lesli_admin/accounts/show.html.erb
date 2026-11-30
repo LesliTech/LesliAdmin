@@ -25,6 +25,15 @@
                         These values identify the account throughout every installed Lesli engine.
                     </p>
 
+                    <%= render LesliView::Components::ImageUpload.new(
+                        form: form,
+                        attribute: :logo,
+                        label: t("lesli_admin.accounts.logo_label"),
+                        help: t("lesli_admin.accounts.logo_help"),
+                        remove_label: t("lesli_admin.accounts.logo_remove"),
+                        remove_attribute: :remove_logo
+                    ) %>
+
                     <div class="grid grid-cols-1 gap-x-5 md:grid-cols-2">
                         <%= form.field_control(
                             :name,
